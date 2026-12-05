@@ -43,9 +43,13 @@ Also in this release:
   every call; the dispatcher fills them when the operation's schema requires
   them, so the model does not restate two fields per operation.
 - **A hero image** in the README.
-- **House-rules adoption:** `CHANGELOG.md`, the four-workflow release standard,
-  the `input/` drop box, and a refreshed `AGENTS.md` for DSH 0.2.1-rc.2 and the
-  two-runner CI.
+- **The system prompt is now one neutral line.** The plugin no longer injects
+  sender, tool-list, or server-instruction guidance, and the `defaultSender` and
+  `maxInstructionBytes` config fields are gone: the plugin sends and manages
+  email, it does not tell a user who to be or where to send from.
+- **No personal or workspace defaults anywhere.** The smoke script has no
+  default sender or recipient; examples use `example.com`; internal project
+  notes moved to a separate private repository.
 
 ## [0.1.4] - 2026-10-27
 

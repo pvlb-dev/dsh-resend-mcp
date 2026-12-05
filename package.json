@@ -13,7 +13,7 @@
   "files": [
     "lib/",
     "locale/",
-    "docs/",
+    "docs/assets/",
     "cordis.patch.yml",
     "icon.svg",
     "README.md",
@@ -38,10 +38,10 @@
     "url": "git+https://github.com/pvlb-dev/dsh-resend-mcp.git"
   },
   "license": "Apache-2.0",
-  "author": "dsh <dsh@pvlb.dev>",
+  "author": "dsh",
   "scripts": {
     "test": "node --test test/*.test.mjs",
-    "check": "node --check lib/index.js && node --check lib/selection.js && node --check lib/prompt.js && node --check lib/bridge.js && node --test test/*.test.mjs",
+    "check": "node --check lib/index.js && node --check lib/selection.js && node --check lib/dispatcher.js && node --check lib/bridge.js && node --test test/*.test.mjs",
     "dev:link": "node scripts/dev-link-dsh.mjs",
     "smoke": "node scripts/smoke.mjs",
     "pack:check": "npm pack --dry-run",

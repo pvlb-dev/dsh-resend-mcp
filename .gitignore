@@ -5,6 +5,6 @@ node_modules/
 .worktrees/
 coverage/
 *.log
-devops/input/*
-!devops/input/README.md
-GIT.md
+
+# private knowledge repo — a separate clone of agentic/dsh-resend, never committed here
+AGENTS.d/

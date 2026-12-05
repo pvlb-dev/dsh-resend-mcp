@@ -28,7 +28,11 @@ if (typeof apiKey !== 'string' || apiKey.trim().length === 0) {
 
 const preset = flag('--preset') ?? 'sending'
 const recipient = flag('--requested-to') ?? flag('--send-to')
-const sender = flag('--from') ?? 'dsh@pvlb.dev'
+const sender = flag('--from')
+if (recipient !== undefined && (sender === undefined || sender.trim().length === 0)) {
+  console.error('smoke: --from <verified sender> is required when sending a test email')
+  process.exit(2)
+}
 const endpoint = flag('--url') ?? 'https://mcp.resend.com/mcp'
 
 const client = new Client(
