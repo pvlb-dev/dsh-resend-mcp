@@ -50,6 +50,8 @@ Also in this release:
 - **No personal or workspace defaults anywhere.** The smoke script has no
   default sender or recipient; examples use `example.com`; internal project
   notes moved to a separate private repository.
+- **The secret scan never follows symlinks**, so a checkout without the private
+  knowledge clone still passes CI.
 
 ## [0.1.4] - 2026-10-27
 

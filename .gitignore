@@ -8,3 +8,4 @@ coverage/
 
 # private knowledge repo — a separate clone of agentic/dsh-resend, never committed here
 AGENTS.d/
+input
