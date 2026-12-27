@@ -11,6 +11,8 @@ wrapped as an installable DSH bundle.
 **Mirror:** <https://github.com/pvlb-dev/dsh-resend-mcp> ·
 **Listing:** <https://dsh-plugin.org/plugins/pvlb-dev/dsh-resend-mcp>
 
+This project authorizes [DSH Plugin](https://dsh-plugin.org/) to list this repository and display its plugin information.
+
 The plugin connects to Resend's hosted MCP server
 (`https://mcp.resend.com/mcp`), resolves your API key from the DSH credential
 store, and exposes Resend's tools as native agent tools. A diagnostic

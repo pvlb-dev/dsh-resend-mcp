@@ -31,6 +31,9 @@ Resend, and Settings → Resend) with two controls:
 - **Self-contained controls.** The browser half uses its own buttons, input and
   form frame styled with the theme tokens instead of importing Harness Client
   packages, so a DSH change to client internals cannot blank the page.
+- **The README carries the dsh-plugin.org listing statement** now required by
+  the hub ("This project authorizes DSH Plugin to list this repository and
+  display its plugin information").
 
 The new page requires DSH `0.3.0` (`>=0.3.0-rc.1 <0.4.0`); the host half still
 works on the same connection path. Set **Simplified** or **All tools** per the
