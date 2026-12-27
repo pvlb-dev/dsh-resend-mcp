@@ -1,17 +1,19 @@
 {
   "name": "dsh-resend-mcp",
-  "version": "0.1.5",
+  "version": "0.2.0",
   "description": "Resend MCP toolset for DeepSeek Harness: credential-aware, filtered access to Resend's hosted MCP server.",
   "type": "module",
   "main": "lib/index.js",
   "exports": {
     ".": "./lib/index.js",
+    "./client": "./client.js",
     "./package.json": "./package.json",
     "./cordis.patch.yml": "./cordis.patch.yml",
     "./locale/*.json": "./locale/*.json"
   },
   "files": [
     "lib/",
+    "client.js",
     "locale/",
     "docs/assets/",
     "cordis.patch.yml",
@@ -41,7 +43,7 @@
   "author": "dsh",
   "scripts": {
     "test": "node --test test/*.test.mjs",
-    "check": "node --check lib/index.js && node --check lib/selection.js && node --check lib/dispatcher.js && node --check lib/bridge.js && node --test test/*.test.mjs",
+    "check": "node --check lib/index.js && node --check client.js && node --check lib/selection.js && node --check lib/dispatcher.js && node --check lib/bridge.js && node --test test/*.test.mjs",
     "dev:link": "node scripts/dev-link-dsh.mjs",
     "smoke": "node scripts/smoke.mjs",
     "pack:check": "npm pack --dry-run",
@@ -52,15 +54,23 @@
       "patch": "./cordis.patch.yml"
     },
     "compatibility": {
-      "dsh": ">=0.2.0-rc.1 <0.3.0-0"
+      "dsh": ">=0.3.0-rc.1 <0.4.0-0"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-api-remotes"
+      ]
     }
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "^4.0.1",
-    "@deepseek-ai/dsh-credentials": ">=0.2.0-rc.1 <0.3.0-0",
-    "@deepseek-ai/dsh-mcp-client": ">=0.2.0-rc.1 <0.3.0-0",
-    "@deepseek-ai/dsh-system-prompt": ">=0.2.0-rc.1 <0.3.0-0",
-    "@deepseek-ai/dsh-tools": ">=0.2.0-rc.1 <0.3.0-0",
+    "@deepseek-ai/dsh-credentials": ">=0.3.0-rc.1 <0.4.0-0",
+    "@deepseek-ai/dsh-mcp-client": ">=0.3.0-rc.1 <0.4.0-0",
+    "@deepseek-ai/dsh-system-prompt": ">=0.3.0-rc.1 <0.4.0-0",
+    "@deepseek-ai/dsh-tools": ">=0.3.0-rc.1 <0.4.0-0",
     "@deepseek-ai/schemastery": "^3.18.1"
   },
   "dependencies": {

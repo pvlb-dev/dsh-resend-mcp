@@ -72,7 +72,7 @@ want one model-facing tool per operation and do not care about the schema bill.
 ## Requirements
 
 - Node.js >= 22.6
-- DSH `>=0.2.0-rc.1 <0.3.0`
+- DSH `>=0.3.0-rc.1 <0.4.0` (the settings page uses DSH's plugin configuration and credential surfaces)
 - A Resend account with a verified sending domain and an API key
 - `pnpm` available to the DSH Plugin Manager (the profile may need to name its
   absolute path)
@@ -108,6 +108,22 @@ install gets its dependencies normally.
 npm pack
 dsh plugin --profile web add ./dsh-resend-mcp-<version>.tgz
 ```
+
+## Settings page
+
+DSH 0.3 gives the plugin its own page: **Plugins → Resend** (or **Settings → Resend**).
+It has two controls and saves with one button:
+
+- **Tool surface** — `Minimal` (4 tools), `Sending` (9), `Inbox` (14), `Simplified`
+  (`dispatcher`: 2 tools covering every operation), or `All tools` (`full`). The
+  choice applies on the next call without restarting the Host.
+- **API key** — stored write-only in the DSH credential store under
+  `RESEND_API_KEY`. The page shows only whether a key is configured; an empty
+  field keeps the stored key, a typed value replaces it.
+
+The page reads the plugin's volatile `preset` Config field and the credential
+remote; nothing secret is sent to the browser. The same values remain editable
+in `cordis.patch.yml` and `$DSH_HOME/.credentials.yaml`.
 
 ## Configure the API key
 
@@ -160,7 +176,7 @@ configuration layer when you need different behavior:
 | `serverName` | `resend` | Namespace for `mcp__<serverName>__<tool>` |
 | `url` | `https://mcp.resend.com/mcp` | Streamable HTTP MCP endpoint |
 | `apiKeyEnv` | `RESEND_API_KEY` | Credential reference (never the value) |
-| `preset` | `sending` | `minimal`, `sending`, `inbox`, `dispatcher`, `full`, or `custom` |
+| `preset` | `sending` | `minimal`, `sending`, `inbox`, `dispatcher`, `full`, or `custom`; live-editable on the settings page |
 | `tools` | `[]` | Allowlist patterns; a non-empty list replaces the preset. `*` is a wildcard |
 | `excludeTools` | `[]` | Patterns removed after the preset/allowlist |
 | `toolCallTimeoutMs` | `60000` | Per-tool-call timeout in milliseconds |

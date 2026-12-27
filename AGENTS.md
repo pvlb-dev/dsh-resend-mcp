@@ -33,7 +33,10 @@ Properties worth preserving:
   reconnect; never put the value in config, logs, fixtures, or git.
 - **The tool surface is a product decision.** Curated presets cost 13–51 KB of
   schema; `dispatcher` covers every operation for 12.5 KB; `full` costs 380 KB.
-  `npm run catalog:size` re-measures against the live server.
+  `npm run catalog:size` re-measures against the live server. `preset` is a
+  volatile Config field: the browser settings page (`client.js`) edits it live,
+  and the host re-selects tools on the same connection (`loader/volatile-update`
+  → `bridge.resync()`), adding or removing `resend_help` with dispatcher mode.
 - **Dispatcher reuses the MCP path.** Its `resend` tool is built with
   `createMcpToolDefinition` and forwards the real raw tool as `toolDefinition`,
   so results, images and errors behave exactly like the curated tools.
@@ -108,11 +111,13 @@ its topic.
 
 | Path | Responsibility |
 |---|---|
-| `lib/index.js` | Plugin export, `Config`, credential resolution, lifecycle, `resend_status`, the one-line prompt section |
-| `lib/bridge.js` | MCP client generation, discovery, filtered registration, dispatcher routing, reconnect |
+| `lib/index.js` | Plugin export, `Config`, credential resolution, lifecycle, `resend_status`, the one-line prompt section, volatile-preset resync |
+| `client.js` | Browser half: settings section with the tool-surface segments and the write-only API-key field |
+| `lib/bridge.js` | MCP client generation, discovery, filtered registration by the live preset, dispatcher routing, reconnect |
 | `lib/selection.js` | Presets, glob matching, `publicToolName`, `resolveSelection()` (pure) |
 | `lib/dispatcher.js` | Catalog, dispatcher/help descriptions, schema degradation, argument pre-checks (pure) |
 | `test/` | `node:test` units: selection, dispatcher, manifest, secret scan |
+| `dsh.client` | Declares the settings-page browser half (`./client`, DSH ≥ 0.3) |
 | `scripts/dev-link-dsh.mjs` | Makes a `link:` install importable |
 | `scripts/smoke.mjs` | Standalone real-server check; no defaults for sender/recipient |
 | `scripts/catalog-size.mjs` | Measures the wire cost of each preset (`npm run catalog:size`) |
@@ -130,7 +135,7 @@ its topic.
 | `serverName` | `resend` | Namespace for `mcp__<serverName>__<tool>` |
 | `url` | `https://mcp.resend.com/mcp` | Streamable HTTP endpoint |
 | `apiKeyEnv` | `RESEND_API_KEY` | Credential ref, not the value |
-| `preset` | `sending` | `minimal`, `sending`, `inbox`, `dispatcher`, `full`, `custom` |
+| `preset` | `sending` | `minimal`, `sending`, `inbox`, `dispatcher`, `full`, `custom`; volatile, live-editable in the settings page |
 | `tools` | `[]` | Non-empty replaces the preset; `*` wildcard |
 | `excludeTools` | `[]` | Subtracted after preset/allowlist |
 | `toolCallTimeoutMs` | `60000` | Per call |

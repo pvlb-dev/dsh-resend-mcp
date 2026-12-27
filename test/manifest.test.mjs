@@ -19,7 +19,7 @@ test('package identifies the bundle and its patch', () => {
 })
 
 test('compatibility and peers target the current DSH line', () => {
-  assert.match(manifest.dsh.compatibility.dsh, />=0\.2\.0-rc\.1 <0\.3\.0-0/)
+  assert.match(manifest.dsh.compatibility.dsh, />=0\.3\.0-rc\.1 <0\.4\.0-0/)
   for (const peer of [
     '@deepseek-ai/cordis',
     '@deepseek-ai/dsh-credentials',
@@ -31,6 +31,13 @@ test('compatibility and peers target the current DSH line', () => {
     assert.ok(manifest.peerDependencies[peer], `missing peer ${peer}`)
   }
   assert.equal(manifest.dependencies['@modelcontextprotocol/client'], '2.0.0')
+})
+
+test('the package ships a browser half for the settings page', () => {
+  assert.equal(manifest.exports['./client'], './client.js')
+  assert.equal(manifest.dsh.client.platform, 'web')
+  assert.ok(manifest.files.includes('client.js'))
+  assert.ok(manifest.dsh.client.inject.includes('@deepseek-ai/dsh-client-ui-settings'))
 })
 
 test('publish artifact files include the runtime bundle', () => {

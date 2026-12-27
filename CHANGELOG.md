@@ -9,6 +9,26 @@ A `v*` tag drives four workflows: tests (`ci.yml`), the Forgejo registry
 this file (`release.yml`, via `scripts/release-notes.mjs`). The first `###`
 heading of a version's section becomes the release title.
 
+## [0.2.0] - 2026-12-27
+
+### Settings page: tool surface and API key
+
+The plugin now ships a browser half and registers a settings section (Plugins →
+Resend, and Settings → Resend) with two controls:
+
+- **Tool surface** switches the preset live: Minimal (4 tools), Sending (9),
+  Inbox (14), Simplified (`dispatcher`, 2 tools for every operation), or All
+  tools (`full`). `preset` is a volatile Config field; a change re-selects the
+  tools on the existing connection and adds/removes `resend_help` with the
+  dispatcher mode, without a restart.
+- **API key** is a write-only credential control for `RESEND_API_KEY`: it shows
+  only whether a key is configured and replaces it through the DSH credentials
+  remote. Saved keys are never sent to the browser.
+
+The new page requires DSH `0.3.0` (`>=0.3.0-rc.1 <0.4.0`); the host half still
+works on the same connection path. Set **Simplified** or **All tools** per the
+page instead of editing `preset` in YAML.
+
 ## [0.1.5] - 2026-10-27
 
 ### Dispatcher mode: every operation behind two tools
