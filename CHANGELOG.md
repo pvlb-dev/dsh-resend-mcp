@@ -24,6 +24,13 @@ Resend, and Settings → Resend) with two controls:
 - **API key** is a write-only credential control for `RESEND_API_KEY`: it shows
   only whether a key is configured and replaces it through the DSH credentials
   remote. Saved keys are never sent to the browser.
+- **The tools behind each surface are listed.** Under the selector the page
+  names the tools the current surface exposes; "Tool list per surface" opens
+  every surface at once. The three curated lists are mirrored from
+  `lib/selection.js` and checked by a unit test.
+- **Self-contained controls.** The browser half uses its own buttons, input and
+  form frame styled with the theme tokens instead of importing Harness Client
+  packages, so a DSH change to client internals cannot blank the page.
 
 The new page requires DSH `0.3.0` (`>=0.3.0-rc.1 <0.4.0`); the host half still
 works on the same connection path. Set **Simplified** or **All tools** per the

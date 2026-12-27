@@ -112,11 +112,11 @@ its topic.
 | Path | Responsibility |
 |---|---|
 | `lib/index.js` | Plugin export, `Config`, credential resolution, lifecycle, `resend_status`, the one-line prompt section, volatile-preset resync |
-| `client.js` | Browser half: settings section with the tool-surface segments and the write-only API-key field |
+| `client.js` | Browser half: settings section with the tool-surface segments, the tool list per surface, and the write-only API-key field (own controls, theme tokens) |
 | `lib/bridge.js` | MCP client generation, discovery, filtered registration by the live preset, dispatcher routing, reconnect |
 | `lib/selection.js` | Presets, glob matching, `publicToolName`, `resolveSelection()` (pure) |
 | `lib/dispatcher.js` | Catalog, dispatcher/help descriptions, schema degradation, argument pre-checks (pure) |
-| `test/` | `node:test` units: selection, dispatcher, manifest, secret scan |
+| `test/` | `node:test` units: selection, dispatcher, manifest, secret scan, client/host preset parity |
 | `dsh.client` | Declares the settings-page browser half (`./client`, DSH ≥ 0.3) |
 | `scripts/dev-link-dsh.mjs` | Makes a `link:` install importable |
 | `scripts/smoke.mjs` | Standalone real-server check; no defaults for sender/recipient |

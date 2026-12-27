@@ -116,7 +116,9 @@ It has two controls and saves with one button:
 
 - **Tool surface** — `Minimal` (4 tools), `Sending` (9), `Inbox` (14), `Simplified`
   (`dispatcher`: 2 tools covering every operation), or `All tools` (`full`). The
-  choice applies on the next call without restarting the Host.
+  choice applies on the next call without restarting the Host. Below it the page
+  lists the tools behind the selected surface, and **Tool list per surface**
+  opens a table of every surface at once.
 - **API key** — stored write-only in the DSH credential store under
   `RESEND_API_KEY`. The page shows only whether a key is configured; an empty
   field keeps the stored key, a typed value replaces it.
